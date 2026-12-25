@@ -1,0 +1,194 @@
+[
+  {
+    "name": "Vivi",
+    "id": "zh_female_vv_uranus_bigtts",
+    "gender": "女声",
+    "kind": "通用场景"
+  },
+  {
+    "name": "云舟",
+    "id": "zh_male_m191_uranus_bigtts",
+    "gender": "男声",
+    "kind": "通用场景"
+  },
+  {
+    "name": "小何",
+    "id": "zh_female_xiaohe_uranus_bigtts",
+    "gender": "女声",
+    "kind": "通用场景"
+  },
+  {
+    "name": "小天",
+    "id": "zh_male_taocheng_uranus_bigtts",
+    "gender": "男声",
+    "kind": "通用场景"
+  },
+  {
+    "name": "清新女声",
+    "id": "zh_female_qingxinnvsheng_uranus_bigtts",
+    "gender": "女声",
+    "kind": "通用场景"
+  },
+  {
+    "name": "磁性解说男声",
+    "id": "zh_male_cixingjieshuonan_uranus_bigtts",
+    "gender": "男声",
+    "kind": "通用场景"
+  },
+  {
+    "name": "知性灿灿",
+    "id": "zh_female_cancan_uranus_bigtts",
+    "gender": "女声",
+    "kind": "角色扮演"
+  },
+  {
+    "name": "深夜播客",
+    "id": "zh_male_shenyeboke_uranus_bigtts",
+    "gender": "男声",
+    "kind": "通用场景"
+  },
+  {
+    "name": "团子",
+    "id": "zh_female_tuanzi_uranus_bigtts",
+    "gender": "女声",
+    "kind": "通用场景"
+  },
+  {
+    "name": "刘飞",
+    "id": "zh_male_liufei_uranus_bigtts",
+    "gender": "男声",
+    "kind": "通用场景"
+  },
+  {
+    "name": "魅力苏菲",
+    "id": "zh_female_sophie_uranus_bigtts",
+    "gender": "女声",
+    "kind": "通用场景"
+  },
+  {
+    "name": "儒雅逸辰",
+    "id": "zh_male_ruyayichen_uranus_bigtts",
+    "gender": "男声",
+    "kind": "视频配音"
+  },
+  {
+    "name": "儿童绘本",
+    "id": "zh_female_xiaoxue_uranus_bigtts",
+    "gender": "女声",
+    "kind": "有声阅读"
+  },
+  {
+    "name": "温暖阿虎",
+    "id": "zh_male_wennuanahu_uranus_bigtts",
+    "gender": "男声",
+    "kind": "通用场景"
+  },
+  {
+    "name": "爽快思思",
+    "id": "zh_female_shuangkuaisisi_uranus_bigtts",
+    "gender": "女声",
+    "kind": "通用场景"
+  },
+  {
+    "name": "解说小明",
+    "id": "zh_male_jieshuoxiaoming_uranus_bigtts",
+    "gender": "男声",
+    "kind": "通用场景"
+  },
+  {
+    "name": "高冷御姐",
+    "id": "zh_female_gaolengyujie_uranus_bigtts",
+    "gender": "女声",
+    "kind": "通用场景"
+  },
+  {
+    "name": "译制片男",
+    "id": "zh_male_yizhipiannan_uranus_bigtts",
+    "gender": "男声",
+    "kind": "通用场景"
+  },
+  {
+    "name": "暖阳女声",
+    "id": "zh_female_kefunvsheng_uranus_bigtts",
+    "gender": "女声",
+    "kind": "客服场景"
+  },
+  {
+    "name": "少年梓辛",
+    "id": "zh_male_shaonianzixin_uranus_bigtts",
+    "gender": "男声",
+    "kind": "通用场景"
+  },
+  {
+    "name": "甜美桃子",
+    "id": "zh_female_tianmeitaozi_uranus_bigtts",
+    "gender": "女声",
+    "kind": "通用场景"
+  },
+  {
+    "name": "儒雅青年",
+    "id": "zh_male_ruyaqingnian_uranus_bigtts",
+    "gender": "男声",
+    "kind": "通用场景"
+  },
+  {
+    "name": "邻家女孩",
+    "id": "zh_female_linjianvhai_uranus_bigtts",
+    "gender": "女声",
+    "kind": "通用场景"
+  },
+  {
+    "name": "悬疑解说",
+    "id": "zh_male_xuanyijieshuo_uranus_bigtts",
+    "gender": "男声",
+    "kind": "有声阅读"
+  },
+  {
+    "name": "少儿故事",
+    "id": "zh_female_shaoergushi_uranus_bigtts",
+    "gender": "女声",
+    "kind": "有声阅读"
+  },
+  {
+    "name": "广告解说",
+    "id": "zh_male_guanggaojieshuo_uranus_bigtts",
+    "gender": "男声",
+    "kind": "通用场景"
+  },
+  {
+    "name": "温柔小雅",
+    "id": "zh_female_wenrouxiaoya_uranus_bigtts",
+    "gender": "女声",
+    "kind": "通用场景"
+  },
+  {
+    "name": "活力小哥",
+    "id": "zh_male_huolixiaoge_uranus_bigtts",
+    "gender": "男声",
+    "kind": "通用场景"
+  },
+  {
+    "name": "Tina老师",
+    "id": "zh_female_yingyujiaoxue_uranus_bigtts",
+    "gender": "女声",
+    "kind": "教育场景"
+  },
+  {
+    "name": "Tim",
+    "id": "en_male_tim_uranus_bigtts",
+    "gender": "男声",
+    "kind": "外语音色"
+  },
+  {
+    "name": "Dacey",
+    "id": "en_female_dacey_uranus_bigtts",
+    "gender": "女声",
+    "kind": "外语音色"
+  },
+  {
+    "name": "Stokie",
+    "id": "en_female_stokie_uranus_bigtts",
+    "gender": "女声",
+    "kind": "外语音色"
+  }
+]

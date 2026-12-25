@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 100" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="sky" x2=".1" y2="1"><stop stop-color="#494293"/><stop offset="1" stop-color="#c6a5fe"/></linearGradient>
+<linearGradient id="cloud" x2=".1" y2="1"><stop stop-color="#f4d4ff"/><stop offset="1" stop-color="#ad95f0"/></linearGradient></defs>
+<rect width="180" height="100" fill="url(#sky)"/>
+<path d="M96 14A23 23 0 1 0 117 45A24 24 0 0 1 96 14" fill="#ffe2a4"/>
+<g fill="#fff4ce"><path id="star" d="M28 20l2 7 5 1-5 2-2 6-2-6-5-2 5-1z"/><use href="#star" x="112" y="11"/><use href="#star" x="28" y="21"/><circle cx="54" cy="14" r="1.5"/><circle cx="65" cy="30" r="1.4"/><circle cx="159" cy="17" r="1.1"/><circle cx="20" cy="56" r="1.5"/><circle cx="125" cy="21" r="1.8"/><circle cx="113" cy="29" r="1.1"/></g>
+<path d="M0 34Q15 34 16 51Q38 48 43 70Q57 64 66 77Q82 66 94 76Q110 59 133 64Q135 51 151 53Q159 35 180 42V100H0Z" fill="url(#cloud)"/>
+<path d="M0 68Q20 61 39 77Q58 73 66 87Q87 77 97 87Q106 70 131 84Q144 62 162 70Q169 60 180 62V100H0Z" fill="#8372d6"/>
+<path d="M0 80Q36 78 62 101H0ZM180 78Q147 72 121 100H180Z" fill="#5449a5"/>
+</svg>

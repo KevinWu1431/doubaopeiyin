@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 100" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="bg" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#ffe1b6"/><stop offset="1" stop-color="#ffad88"/></linearGradient></defs>
+<rect width="180" height="100" fill="url(#bg)"/>
+<circle cx="96" cy="62" r="51" fill="#ff9363"/><circle cx="94" cy="60" r="40" fill="#ff7847"/>
+<g fill="none" stroke="#fff5d4" stroke-width="3" stroke-linecap="round"><path d="M5 42v12m6-24v33m6-26v18m6-12v8m6-17v25m6-34v43m6-31v18m6-8v4m6-10v13m6-3v4M131 43v7m6-21v39m6-27v14m6-19v24m6-36v45m6-26v12m6-17v20m6-12v4"/></g>
+<g transform="translate(91 49) rotate(16)">
+<rect x="-5" y="17" width="10" height="43" fill="#432849"/>
+<rect x="-17" y="-34" width="34" height="56" rx="17" fill="#3b2846"/>
+<rect x="-15" y="-32" width="25" height="50" rx="13" fill="#56426b"/>
+<path d="M-16-16h12m-12 7h12m-12 7h12M6-16h10M6-9h10M6-2h10" fill="none" stroke="#2d2344" stroke-width="3.7" stroke-linecap="round"/>
+<path d="M-23-3V3A23 23 0 0 0 23 3V-3" stroke="#31213c" fill="none" stroke-width="5" stroke-linecap="round"/>
+<rect x="-3" y="8" width="6" height="3" rx="1.5" fill="#ffca75"/>
+</g>
+<path fill="#fff7d6" d="M54 12l2.5 7.5L64 22l-7.5 2.5L54 32l-2.5-7.5L44 22l7.5-2.5zM123 62l2.8 9.2L135 74l-9.2 2.8L123 86l-2.8-9.2L111 74l9.2-2.8z"/>
+</svg>

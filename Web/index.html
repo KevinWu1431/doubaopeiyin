@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+<title>声笺配音</title>
+<link rel="stylesheet" href="style.css">
+<script src="icons.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<header>
+ <img src="mark.png" class="logo" alt=""><b>声笺配音</b><span class="divider"></span><span class="engine">豆包语音合成 2.0</span>
+ <div class="spacer"></div>
+ <button id="history" class="quiet"><i data-i="history"></i>历史记录</button>
+ <button id="settings" class="border"><i data-i="key-round"></i>API 设置<span class="dot"></span></button>
+</header>
+<main>
+ <section class="paper card">
+  <div class="row sectitle">
+   <h2><i data-i="file-text"></i>配音文稿</h2>
+   <div class="spacer"></div><button class="quiet" id="import"><i data-i="file-up"></i>导入文本</button>
+   <span class="divider"></span><button id="clear" class="small" title="清空文稿" aria-label="清空文稿"><i data-i="trash-2"></i></button>
+  </div>
+  <textarea id="text" placeholder="在这里输入或粘贴想要配音的文字…" aria-label="配音文稿" spellcheck="false" autocorrect="off" autocomplete="off"></textarea>
+  <div id="examples">
+   <p>试试示例文稿</p>
+   <div class="samples">
+    <button data-sample="travel"><img src="travel.svg" alt=""><span>旅行旁白<i data-i="arrow-up-right"></i></span></button>
+    <button data-sample="podcast"><img src="podcast.svg" alt=""><span>播客开场<i data-i="arrow-up-right"></i></span></button>
+    <button data-sample="story"><img src="story.svg" alt=""><span>睡前故事<i data-i="arrow-up-right"></i></span></button>
+   </div>
+  </div>
+  <div class="row foot"><span id="count">0 / 3,000 字</span><div class="spacer"></div><i data-i="clock-3"></i><span id="eta">预计时长 00:00</span></div>
+ </section>
+ <section class="card controls">
+  <div class="row sectitle"><h2><i data-i="sliders-horizontal"></i>配音设置</h2><div class="spacer"></div>
+   <button class="link" id="presetBtn"><i data-i="sparkles"></i>声音预设</button>
+   <span class="divider"></span><button class="quiet" id="reset"><i data-i="rotate-ccw"></i>重置</button></div>
+  <button id="speaker">
+   <img class="face" src="voice.svg" alt=""><span class="voiceName"><strong>Vivi</strong><small>女声 · 通用场景</small></span>
+   <span class="spacer"></span><span class="change">切换音色</span><i data-i="chevron-right"></i>
+  </button>
+  <div class="formGroup">
+   <div class="row"><label for="styleInput">语气</label><div class="spacer"></div><span id="styleCount" aria-hidden="true">0 / 160</span></div>
+   <textarea id="styleInput" maxlength="160" rows="2" spellcheck="false" placeholder="例如，像在给朋友读信，声音温暖，句尾轻一点"></textarea>
+  </div>
+  <div class="formGroup slider">
+   <label for="rate"><i data-i="gauge"></i>语速<output>1.00×</output></label>
+   <input type="range" id="rate" min="-50" max="100" step="5" value="0">
+  </div>
+  <div class="formGroup slider">
+   <label for="volume"><i data-i="volume-2"></i>音量<output>100%</output></label>
+   <input type="range" id="volume" min="-50" max="100" value="0">
+  </div>
+  <div class="options">
+   <div class="row"><label>音频格式</label><div class="spacer"></div>
+    <div class="segments" id="format"><button class="chosen">MP3</button><button>WAV</button></div>
+   </div>
+   <div class="row"><label for="subs">生成字幕 <span class="badge">SRT</span></label>
+    <span title="中英文支持字幕，时间轴由豆包返回" class="hint"><i data-i="circle-help"></i></span><div class="spacer"></div>
+    <input type="checkbox" role="switch" id="subs" class="toggle">
+   </div>
+  </div>
+  <div class="action">
+   <button id="generate" class="primary"><i data-i="audio-lines"></i><span>生成配音</span><kbd>⌘ ↵</kbd></button>
+   <div id="usage">生成将消耗 Agent Plan 额度</div>
+  </div>
+ </section>
+ <section id="player" class="card">
+  <svg id="art" viewBox="0 0 620 144" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <div id="idle" class="row">
+   <div id="disc"><i data-i="headphones"></i></div>
+   <div><h3>音频预览</h3><p>生成后可在这里试听和导出</p></div>
+  </div>
+  <div id="track" hidden>
+   <div class="row trackTop"><b id="trackTitle"></b><div class="spacer"></div>
+    <button class="quiet" id="srt" hidden><i data-i="closed-caption"></i>字幕</button>
+    <button class="outline" id="export"><i data-i="download"></i><span>导出音频</span></button>
+   </div>
+   <div class="row playback">
+    <button id="play" title="播放" aria-label="播放"><i data-i="play"></i></button>
+    <canvas id="wave" height="96" width="1000"></canvas>
+    <input type="range" min="0" max="1000" value="0" id="seek" aria-label="播放进度">
+    <span id="elapsed">00:00 / 00:00</span>
+   </div>
+  </div>
+ </section>
+</main>
+<dialog id="api">
+ <div class="row"><h2>API 设置</h2><div class="spacer"></div><button data-close aria-label="关闭"><i data-i="x"></i></button></div>
+ <p>使用火山方舟 Agent Plan 个人版的专属 API Key。文稿和语音指令仅在生成时发送给豆包。</p>
+ <div class="row"><label for="secret">专属 API Key</label><div class="spacer"></div>
+  <button class="link" id="getKey">前往控制台获取<i data-i="arrow-up-right"></i></button>
+ </div>
+ <div class="field"><input type="password" id="secret" placeholder="粘贴 Agent Plan 专属 API Key" maxlength="1024" autocomplete="off" spellcheck="false">
+ <button id="reveal" title="显示密钥" aria-label="显示密钥"><i data-i="eye"></i></button></div>
+ <label class="remember"><input type="checkbox" id="remember">保存到此 Mac 的钥匙串，供 peiyin 命令使用</label>
+ <p class="helptext">不勾选时，密钥仅在本次运行期间有效。若已开启超额后付费，套餐额度用完后可能产生费用。</p>
+ <div class="row bottom"><button id="forget" class="danger" hidden>移除密钥</button><button id="docs" class="quiet">接口说明<i data-i="arrow-up-right"></i></button><div class="spacer"></div><button id="save" class="primary">保存设置</button></div>
+</dialog>
+<dialog id="picker">
+ <div class="row"><h2>选择音色</h2><span class="badge" id="num"></span><div class="spacer"></div><button data-close aria-label="关闭"><i data-i="x"></i></button></div>
+ <div class="field"><i data-i="search"></i><input type="search" id="filter" placeholder="搜索音色或场景，如「解说」" aria-label="搜索音色或场景"></div>
+ <div class="row" id="gender"><button class="chosen">全部</button><button>女声</button><button>男声</button></div>
+ <div id="list"></div>
+ <p class="remark">来自豆包语音合成 2.0 音色目录，实际可用范围取决于套餐权限。</p>
+</dialog>
+<dialog id="presets">
+ <div class="row"><h2>声音预设</h2><div class="spacer"></div><button data-close aria-label="关闭"><i data-i="x"></i></button></div>
+ <p>选择预设即可应用音色、语气、语速和音量。你也可以把当前设置保存到这台 Mac，供 <code>peiyin</code> 调用。</p>
+ <div class="row addPreset"><div class="field"><input id="presetName" maxlength="24" placeholder="给当前声音起个名字" aria-label="预设名称"></div><button class="primary" id="savePreset">保存当前设置</button></div>
+ <div id="presetList"></div>
+</dialog>
+<dialog id="recent">
+ <div class="row"><h2>历史记录</h2><div class="spacer"></div><button data-close aria-label="关闭"><i data-i="x"></i></button></div>
+ <p>仅保存在这台 Mac 上。选择一条记录可载入文稿、设置和音频。</p>
+ <div id="records"></div>
+</dialog>
+<dialog id="confirm">
+ <h2></h2><p></p>
+ <div class="row bottom"><div class="spacer"></div><button data-close>取消</button><button class="primary" id="yes">确定</button></div>
+</dialog>
+<div role="status" id="toast" popover="manual"></div>
+</body>
+</html>
