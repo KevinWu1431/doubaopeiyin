@@ -3,7 +3,7 @@ import AVFoundation
 
 enum CLI {
     static let help = """
-    peiyin 1.0.1  ·  豆包配音 / Agent Plan
+    peiyin 1.0.2  ·  豆包配音 / Agent Plan
     peiyin "要朗读的文字" [-o 配音.mp3] [选项]
     peiyin -f 文稿.txt --voice 云舟 --speed 1.1 -o 旁白.wav --srt
     echo '你好，欢迎收听。' | peiyin - --style 温柔 --json
@@ -53,7 +53,7 @@ enum CLI {
         do {
             var args = raw.filter{$0 != "--json"}
             if args.isEmpty || args.contains("-h") || args.contains("--help") || args == ["help"] { print(help); return }
-            if args == ["--version"] {print("peiyin 1.0.1");return}
+            if args == ["--version"] {print("peiyin 1.0.2");return}
             if args == ["status"] {
                 let (value,source) = try key()
                 if json { output(["ok":true,"configured":!value.isEmpty,"source":source,"verified":false]) }

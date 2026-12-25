@@ -16,13 +16,15 @@ mkdir -p "$icons" "$dest/Contents/MacOS" "$dest/Contents/Resources"
 cp Info.plist "$dest/Contents/"
 cp -R Web "$dest/Contents/Resources/"
 
-# Derive the Finder/Dock icon and the in-app thumbnail from one master.
+# Only the Finder/Dock icon needs the native macOS tile and margins.
+"$compiler" -sdk "$sdk" AppIcon.swift -o "$temp/layout-icon"
+"$temp/layout-icon" Web/mark.png "$temp/tile.png"
 for n in 16 32 128 256 512; do
-  /usr/bin/sips -z "$n" "$n" Web/mark.png --out "$icons/icon_${n}x${n}.png" >/dev/null
-  /usr/bin/sips -z $((n*2)) $((n*2)) Web/mark.png --out "$icons/icon_${n}x${n}@2x.png" >/dev/null
+  /usr/bin/sips -z "$n" "$n" "$temp/tile.png" --out "$icons/icon_${n}x${n}.png" >/dev/null
+  /usr/bin/sips -z $((n*2)) $((n*2)) "$temp/tile.png" --out "$icons/icon_${n}x${n}@2x.png" >/dev/null
 done
 /usr/bin/iconutil -c icns "$icons" -o "$dest/Contents/Resources/AppIcon.icns"
-cp "$icons/icon_128x128.png" "$dest/Contents/Resources/Web/mark.png"
+/usr/bin/sips -z 128 128 Web/mark.png --out "$dest/Contents/Resources/Web/mark.png" >/dev/null
 cp peiyin "$dest/Contents/Resources/"
 compileFor() {
   "$compiler" -sdk "$sdk" -O -target "$1-apple-macosx14.0" App.swift Speech.swift Records.swift CLI.swift -o "$2"

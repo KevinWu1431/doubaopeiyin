@@ -4,7 +4,7 @@
 
 用豆包语音合成 2.0 把文稿转成旁白、播客或有声故事。在 macOS 窗口里调好音色和语气，保存成预设，之后用一条 `peiyin` 命令复用。桌面端和命令行共用同一组设置和钥匙串凭据。
 
-**[下载 macOS 通用安装包（DMG）](https://github.com/KevinWu1431/doubaopeiyin/releases/download/v1.0.1/doubaopeiyin-1.0.1-macOS-universal.dmg)**  ·  [所有版本与校验文件](https://github.com/KevinWu1431/doubaopeiyin/releases)
+**[下载 macOS 通用安装包（DMG）](https://github.com/KevinWu1431/doubaopeiyin/releases/download/v1.0.2/doubaopeiyin-1.0.2-macOS-universal.dmg)**  ·  [所有版本与校验文件](https://github.com/KevinWu1431/doubaopeiyin/releases)
 
 ![声笺配音编辑器，左侧输入文稿，右侧选择声音和导出格式](docs/studio.png)
 
@@ -20,7 +20,7 @@
 安装包仅作本地签名，未经过 Apple 公证。若系统提示无法验证开发者，请先核对下载来源和 SHA-256，也可以选择从源码构建。将 DMG 和同名的 `.sha256` 文件下载到同一目录，再在该目录执行以下命令。
 
 ```sh
-shasum -a 256 -c doubaopeiyin-1.0.1-macOS-universal.dmg.sha256
+shasum -a 256 -c doubaopeiyin-1.0.2-macOS-universal.dmg.sha256
 ```
 
 若要在终端或 Codex 使用 CLI，可在安装后执行以下命令。确保 `~/.local/bin` 在 PATH 中。通过 DMG 安装时，后文示例中的 `./peiyin` 对应 `peiyin`。
