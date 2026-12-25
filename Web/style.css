@@ -13,7 +13,7 @@ button svg,.icon{display:block;flex:none;width:17px;height:17px;stroke-width:1.8
 .row,label,header,h2,.foot,.quiet,.link{display:flex;align-items:center}
 .spacer{flex:1}
 header{height:64px;border-bottom:1px solid #e9e9f0;background:white;padding:0 var(--pad) 0 96px}
-.logo{height:40px;width:40px;margin-right:10px;filter:drop-shadow(0 1px 2px #22214228)}
+.logo{height:40px;width:40px;margin-right:10px;background:white}
 header b{font-size:18px;font-weight:680;letter-spacing:.5px}
 .divider{width:1px;height:16px;background:#e4e4ed;margin:0 14px}
 .engine{color:#818296;font-size:13px}
