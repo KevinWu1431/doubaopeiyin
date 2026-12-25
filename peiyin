@@ -1,0 +1,12 @@
+#!/bin/zsh
+set -eu
+here="${0:A:h}"
+if [[ "$here" == */Contents/Resources && -x "$here/../MacOS/Shengjian" ]]; then
+  app="${here:h:h}"
+else
+  app="$here/声笺配音.app"
+fi
+if [[ "${1:-}" == "open" && $# -eq 1 ]]; then
+  exec /usr/bin/open "$app"
+fi
+exec "$app/Contents/MacOS/Shengjian" --cli "$@"

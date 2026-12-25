@@ -1,0 +1,27 @@
+# macOS and local build products
+.DS_Store
+*.app/
+*.dSYM/
+*.iconset/
+*.icns
+.build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.zip
+# Local secrets, logs, and exports
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.log
+*.mp3
+*.wav
+*.srt
+Takes/
+presets.json
+
+/dist/
+*.dmg
+*.dmg.sha256

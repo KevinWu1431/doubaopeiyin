@@ -1,0 +1,14 @@
+声笺配音 · macOS 14 及以上，兼容 Apple 芯片和 Intel
+
+1. 将「声笺配音」拖进「Applications」，弹出磁盘映像，然后从「应用程序」打开。
+2. 在「API 设置」填写火山方舟 Agent Plan 个人版专属 API Key。若要与 CLI 共用，请勾选保存到本机钥匙串。
+3. 输入文稿，选择音色或预设，点击「生成配音」。合成会占用套餐额度，超额后付费可能产生费用。
+
+本版本仅作本地签名，未经过 Apple 公证。若 macOS 提示无法验证开发者，请先核对下载来源和 SHA-256。也可从 GitHub 下载源码自行构建。
+
+如需启用终端命令，请在安装至「应用程序」后执行以下两行，并确认 ~/.local/bin 在 PATH 中。
+mkdir -p "$HOME/.local/bin"
+ln -s "/Applications/声笺配音.app/Contents/Resources/peiyin" "$HOME/.local/bin/peiyin"
+
+运行 peiyin --help 查看帮助。已有同名命令时，请检查原安装位置。
+项目主页 https://github.com/KevinWu1431/doubaopeiyin
